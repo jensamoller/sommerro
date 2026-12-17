@@ -1,30 +1,41 @@
 # SommerRo
 
-Sommerhusets hjemmeside på dansk og engelsk. Den ligger på https://jensamoller.github.io/sommerro/.
+Website for our summer house, in Danish and English: https://jensamoller.github.io/sommerro/
 
-Hver gang noget bliver sendt til `main`, bygger GitHub siden og lægger den online (se `.github/workflows/site.yml`). Intet skal installeres ud over [Node](https://nodejs.org), og kun hvis du vil se siden på din egen computer.
+Every push to `main` builds the site and puts it online ([workflow](.github/workflows/site.yml)). There are no dependencies. You only need [Node](https://nodejs.org) if you want to build it locally.
 
-| Mappe | Indhold |
+| Folder | Contents |
 | --- | --- |
-| `content/` | Al tekst, én fil pr. side, med dansk og engelsk ved siden af hinanden |
-| `static/` | Billeder, skrifttyper og manualen til varmepumpen |
-| `src/` | Opbygning, design og script |
-| `site/` | Den færdige side, bygget af `node build.mjs`. Ret aldrig her, mappen bliver overskrevet. Ikke på GitHub |
-| `privat/` | Telefonnumre, gæstekode og gæstelink. Må aldrig lægges online. Ikke på GitHub |
-| `originals/` | De originale billeder. Ikke på GitHub |
+| `content/` | All texts, one file per page, Danish and English side by side |
+| `static/` | Photos, fonts and the heat pump manual |
+| `src/` | Templates, styling and script |
+| `site/` | Build output. Do not edit. Not in Git |
+| `private/` | Phone numbers, guest code and guest link. Must never go online. Not in Git |
+| `originals/` | Original photos. Not in Git |
 
-**Ret en tekst på github.com:** åbn filen i `content/`, klik på blyanten, ret teksten på begge sprog, og vælg "Commit changes". Siden er opdateret efter et par minutter.
+## Preview locally
 
-**Ret en tekst på computeren:** kør `git pull`, ret i `content/`, og kør `./publish.sh "Hvad er ændret"`.
+```bash
+node build.mjs
+python3 -m http.server 4173 --directory site
+```
 
-**Se siden før den kommer online:** kør `node build.mjs` og derefter `python3 -m http.server 4173 --directory site`, og åbn http://localhost:4173.
+Then open http://localhost:4173. The build also fails if a phone number or the guest code from `private/` has ended up in the site. GitHub cannot check that, because it does not have that folder.
 
-**Kontakt:** gæster skriver til jer på Airbnb. Telefonnumrene er slået fra og ligger slet ikke på siden. Sæt `phoneNumbers` til `true` i `content/site.js` for at vise dem igen, låst med gæstekoden. Fjern samtidig linjen `content/contact-locked.json` fra `.gitignore`, for GitHub skal bruge den låste fil. De næste to punkter gælder kun, når numrene er slået til.
+## Add a page
 
-**Ret et navn eller telefonnummer:** ret `privat/kontakt.json`, og kør `node lock-contact.mjs` og derefter `./publish.sh`.
+Add it to `pages` in `content/site.js` and give it a view in `views` in `src/templates.js`.
 
-**Ny gæstekode:** kør `node lock-contact.mjs --new-code` og derefter `./publish.sh`. Gamle gæstelinks viser så ikke længere numrene.
+## Search engines
 
-**Ny side:** tilføj den til `pages` i `content/site.js`, og giv den et afsnit i `views` i `src/templates.js`.
+The site is hidden from search engines until `searchable` is `true` in `content/site.js`. The guide and contact pages stay hidden.
 
-**Google:** siden er skjult for Google, indtil `searchable` sættes til `true` i `content/site.js`. Guiden og kontaktsiden forbliver skjult.
+## Phone numbers
+
+Guests contact us on Airbnb, and the phone numbers are not on the site. To show them again, locked with a guest code:
+
+1. Set `phoneNumbers` to `true` in `content/site.js`.
+2. Remove `content/contact-locked.json` from `.gitignore`.
+3. Run `node lock-contact.mjs`, then commit and push.
+
+Run `node lock-contact.mjs` again after editing `private/contact.json`. Add `--new-code` to replace the guest code, so old guest links stop working.

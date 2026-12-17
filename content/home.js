@@ -1,5 +1,5 @@
-// Hver tekst står på dansk (da) og engelsk (en) ved siden af hinanden. Ret begge.
-// **fed**, *kursiv*, [link](https://…) og [internt link](#vand) virker i teksterne.
+// Every text is in Danish (da) and English (en), side by side. Edit both.
+// Texts support **bold**, *italic*, [link](https://…) and [internal link](#water).
 
 export const hero = {
   title: { da: "Velkommen til vores skønne sommerhus", en: "Welcome to our lovely summer house" },
@@ -23,9 +23,9 @@ export const hero = {
 export const doors = {
   title: { da: "Kig indenfor", en: "Take a look inside" },
   list: [
-    { page: "house", photo: "stue1", text: { da: "Se stuen, værelserne, terrassen og haven", en: "See the living room, bedrooms, terrace and garden" } },
-    { page: "area", photo: "natur3", text: { da: "Strande, skov, caféer og de nærmeste butikker", en: "Beaches, forest, cafés and the nearest shops" } },
-    { page: "guide", photo: "terrasse2", text: { da: "Sådan virker det hele, når I er her", en: "How everything works while you are here" } }
+    { page: "house", photo: "living-room1", text: { da: "Se stuen, værelserne, terrassen og haven", en: "See the living room, bedrooms, terrace and garden" } },
+    { page: "area", photo: "nature3", text: { da: "Strande, skov, caféer og de nærmeste butikker", en: "Beaches, forest, cafés and the nearest shops" } },
+    { page: "guide", photo: "terrace2", text: { da: "Sådan virker det hele, når I er her", en: "How everything works while you are here" } }
   ]
 };
 

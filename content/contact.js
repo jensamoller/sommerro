@@ -1,9 +1,9 @@
-// Hver tekst står på dansk (da) og engelsk (en) ved siden af hinanden. Ret begge.
-// **fed**, *kursiv*, [link](https://…) og [internt link](#vand) virker i teksterne.
-// Navne og telefonnumre står IKKE her. De ligger i privat/kontakt.json og låses med: node lock-contact.mjs
+// Every text is in Danish (da) and English (en), side by side. Edit both.
+// Texts support **bold**, *italic*, [link](https://…) and [internal link](#water).
+// Names and phone numbers do NOT go here. They live in private/contact.json and are locked with: node lock-contact.mjs
 
 export const contact = {
-  id: "kontakt",
+  id: "contact",
   title: { da: "Kontakt", en: "Contact" },
   hint: { da: "Skriv til os på Airbnb", en: "Message us on Airbnb" },
   text: {
@@ -20,7 +20,7 @@ export const contact = {
   image: "images/cover-sky.jpg"
 };
 
-// Bruges kun, når phoneNumbers er true i content/site.js
+// Only used when phoneNumbers is true in content/site.js
 export const lock = {
   title: { da: "Telefonnumre til vores gæster", en: "Phone numbers for our guests" },
   text: {

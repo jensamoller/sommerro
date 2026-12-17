@@ -21,7 +21,7 @@ function block(c, b) {
   if (b.list) return bullets(c, b.list);
   if (b.note) return `<p class="note">${c.rich(b.note)}</p>`;
   if (b.image) return `<figure class="${b.shape || ""}">${img(c, b.image, b.alt)}${b.caption ? `<figcaption>${c.t(b.caption)}</figcaption>` : ""}</figure>`;
-  throw new Error("Ukendt blok: " + JSON.stringify(b));
+  throw new Error("Unknown block: " + JSON.stringify(b));
 }
 
 const photo = (c, x) => `<li${x.wide ? ' class="landscape"' : ""}><a href="${c.asset(`images/house/${x.photo}.jpg`)}" data-photo aria-label="${c.t(c.ui.photoOpen)}: ${c.t(x.text)}"><img src="${c.asset(`images/house/small/${x.photo}.jpg`)}" alt="" loading="lazy"></a><span>${c.t(x.text)}</span></li>`;
@@ -54,10 +54,10 @@ export const views = {
 ${photoStrip(c)}${viewer(c)}`,
 
   area: (c) => `<section class="visit" id="${visit.id}">${img(c, visit.image, visit.alt, { first: true })}<div class="wrap"><h1>${c.t(visit.title)}</h1><ul class="places">
-${each(visit.places, (x) => `<li><h2>${x.url ? `<a href="${x.url}" target="_blank" rel="noopener">${c.t(x.name)}</a>` : c.t(x.name)}</h2>${x.text ? para(c, x.text) : ""}</li>`)}
+${each(visit.places, (x) => `<li><h2>${x.url ? `<a href="${c.t(x.url)}" target="_blank" rel="noopener">${c.t(x.name)}</a>` : c.t(x.name)}</h2>${x.text ? para(c, x.text) : ""}</li>`)}
 </ul><ul class="views">${each(visit.photos, (x) => photo(c, x))}</ul><p class="more">${c.rich(visit.more)}</p></div></section>
 <section class="shopping" id="${shopping.id}"><div class="wrap"><h2>${c.t(shopping.title)}</h2><div class="shop-grid"><div><ul class="shops">
-${each(shopping.shops, (x) => `<li><span class="km">${c.t(x.distance)}</span><div><a href="${x.url.replace(/&/g, "&amp;")}" target="_blank" rel="noopener">${c.t(x.name)}</a>${para(c, x.text)}</div></li>`)}
+${each(shopping.shops, (x) => `<li><span class="km">${c.t(x.distance)}</span><div><a href="${c.t(x.url)}" target="_blank" rel="noopener">${c.t(x.name)}</a>${para(c, x.text)}</div></li>`)}
 </ul>${img(c, shopping.image, shopping.alt, { cls: "shop-photo" })}</div><figure class="map">${img(c, shopping.map, shopping.mapAlt)}<figcaption>${c.t(shopping.mapCaption)}</figcaption></figure></div></div></section>${viewer(c)}`,
 
   guide: (c) => halfDoor(c.t(guide.title), `<div class="wrap"><h2 class="finder-title">${c.t(guide.finder)}</h2></div><ul class="finder wrap">
@@ -117,7 +117,7 @@ ${body}
 `;
 }
 
-// The front door: sends each guest to their own language. With a guest link (#kode=…) it opens the guide.
+// The front door: sends each guest to their own language. With a guest link (#code=…) it opens the guide.
 export function rootPage({ site, ui, pages, version, preview, esc }) {
   const end = preview ? "index.html" : "";
   const guides = Object.fromEntries(site.languages.map((l) => [l.code, `${l.code}/${pages.find((p) => p.key === "guide").slug[l.code] ?? "guide"}/${end}`]));
@@ -127,7 +127,7 @@ export function rootPage({ site, ui, pages, version, preview, esc }) {
 ${head({ site, version, base: "", title: site.name, description: esc(site.languages.map((l) => ui.description[l.code] ?? "").filter(Boolean).join(" ")), hidden: !site.searchable })}<meta name="claude:search" content="Website for the summer house SommerRo in Danish and English, with pages for the house, the area, a guest guide and contact. Visitors look through photos room by room and look up heating, hot water, wifi, TV, kitchen, waste sorting, shops and places to visit. Black boards, rose wallpaper and white panelling taken from the house. Also: holiday home website, house manual, welcome book.">
 <script>
 (function () {
-  var codes = ${JSON.stringify(site.languages.map((l) => l.code))}, guides = ${JSON.stringify(guides)}, lang, code = /^#(?:kode|code)=(.+)/.exec(location.hash);
+  var codes = ${JSON.stringify(site.languages.map((l) => l.code))}, guides = ${JSON.stringify(guides)}, lang, code = /^#code=(.+)/.exec(location.hash);
   try { lang = localStorage.getItem("sommerro-lang"); if (code) localStorage.setItem("sommerro-code", decodeURIComponent(code[1])); } catch (e) {}
   if (codes.indexOf(lang) < 0) lang = (navigator.languages || [navigator.language || ""]).map(function (l) { return l.slice(0, 2).toLowerCase(); }).filter(function (l) { return codes.indexOf(l) > -1; })[0] || "en";
   location.replace(code ? guides[lang] + location.hash : lang + "/${end}");

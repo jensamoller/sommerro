@@ -1,6 +1,6 @@
-// Bygger hele siden ud fra content/ og src/ til mappen site/, som er den, der lægges online.
+// Builds the site from content/, src/ and static/ into site/, which is what goes online.
 //   node build.mjs            -> site/
-//   node build.mjs --preview  -> preview/, hvor hvert link peger direkte på en fil
+//   node build.mjs --preview  -> preview/, where every link points straight at a file
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { dirname, join, posix } from "node:path";
@@ -31,7 +31,7 @@ function make(page, lang) {
   const ctx = { page, lang, t, asset, to, site, pages, ui, all, version, anchors: {} };
   ctx.find = (key) => all.find((p) => p.key === key);
   // [text](url), where #id finds the page that holds it and a plain file name is one of ours
-  ctx.href = (url) => url[0] === "#" ? to(anchors[url.slice(1)] ?? fail(`Ukendt link ${url}`), lang, url) : /^https?:/.test(url) ? url : asset(url);
+  ctx.href = (url) => url[0] === "#" ? to(anchors[url.slice(1)] ?? fail(`Unknown link ${url}`), lang, url) : /^https?:/.test(url) ? url : asset(url);
   ctx.rich = (x) => t(x)
     .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, label, url) => `<a href="${ctx.href(url)}"${/^https?:/.test(url) ? ' target="_blank" rel="noopener"' : ""}>${label}</a>`)
     .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>").replace(/\*([^*]+)\*/g, "<em>$1</em>");
@@ -41,7 +41,7 @@ function esc(s) { return String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<
 function fail(message) { throw new Error(message); }
 
 // Which page each #anchor lives on
-const anchors = { indkoeb: all.find((p) => p.key === "area"), besoeg: all.find((p) => p.key === "area"), kontakt: all.find((p) => p.key === "contact") };
+const anchors = { groceries: all.find((p) => p.key === "area"), visit: all.find((p) => p.key === "area"), contact: all.find((p) => p.key === "contact") };
 for (const p of all) if (p.chapter) for (const x of p.chapter.topics) anchors[x.id] = p;
 
 rmSync(out, { recursive: true, force: true });
@@ -54,12 +54,12 @@ if (site.address && site.searchable) write("sitemap.xml", `<?xml version="1.0" e
   all.filter((p) => !p.guest).flatMap((p) => codes.map((l) => `<url><loc>${site.address}/${folder(p, l)}/</loc></url>`)).join("\n") + "\n</urlset>\n");
 
 // Stop if a phone number or the guest code has slipped into anything that goes online
-if (existsSync("privat/kontakt.json")) {
-  const { people, code } = JSON.parse(readFileSync("privat/kontakt.json", "utf8"));
+if (existsSync("private/contact.json")) {
+  const { people, code } = JSON.parse(readFileSync("private/contact.json", "utf8"));
   const secrets = [code, ...people.map((p) => p.phone.replace(/\D/g, "").slice(-8))].filter(Boolean);
   for (const dir of [out, "content", "src"]) for (const f of readdirSync(dir, { recursive: true }).filter((f) => /\.(html|js|json|css|xml)$/.test(f))) {
     const text = readFileSync(join(dir, f), "utf8"), digits = text.replace(/[\s.-]/g, "");
-    for (const s of secrets) if (text.includes(s) || digits.includes(s.replace(/-/g, ""))) { rmSync(out, { recursive: true }); fail(`${dir}/${f} indeholder et telefonnummer eller gæstekoden`); }
+    for (const s of secrets) if (text.includes(s) || digits.includes(s.replace(/-/g, ""))) { rmSync(out, { recursive: true }); fail(`${dir}/${f} contains a phone number or the guest code`); }
   }
 }
-console.log(`${out}/: ${all.length * codes.length + 1} sider`);
+console.log(`${out}/: ${all.length * codes.length + 1} pages`);

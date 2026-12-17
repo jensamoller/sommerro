@@ -1,16 +1,16 @@
-// Låser navne og telefonnumre fra privat/kontakt.json med gæstekoden, så de ikke kan læses i sidens filer.
-// Locks the names and phone numbers in privat/kontakt.json with the guest code.
+// Locks the names and phone numbers in private/contact.json with the guest code,
+// so they cannot be read in the site's files.
 //
-//   node lock-contact.mjs             efter en rettelse i privat/kontakt.json
-//   node lock-contact.mjs --new-code  laver en ny gæstekode, så gamle links holder op med at virke
+//   node lock-contact.mjs             after editing private/contact.json
+//   node lock-contact.mjs --new-code  makes a new guest code, so old links stop working
 import { readFileSync, writeFileSync } from "node:fs";
 import { randomInt, webcrypto as crypto } from "node:crypto";
 
-const FILE = "privat/kontakt.json", ROUNDS = 600000;
+const FILE = "private/contact.json", ROUNDS = 600000;
 const secret = JSON.parse(readFileSync(FILE, "utf8"));
 
 if (!secret.code || process.argv.includes("--new-code")) {
-  const letters = "abcdefghjkmnpqrstuvwxyz23456789"; // uden tegn, der ligner hinanden
+  const letters = "abcdefghjkmnpqrstuvwxyz23456789"; // no look-alike characters
   const part = () => Array.from({ length: 4 }, () => letters[randomInt(letters.length)]).join("");
   secret.code = [part(), part(), part()].join("-");
   writeFileSync(FILE, JSON.stringify(secret, null, 2) + "\n");
@@ -23,14 +23,16 @@ const key = await crypto.subtle.deriveKey({ name: "PBKDF2", hash: "SHA-256", sal
 const data = await crypto.subtle.encrypt({ name: "AES-GCM", iv }, key, new TextEncoder().encode(JSON.stringify(secret.people)));
 writeFileSync("content/contact-locked.json", JSON.stringify({ salt: b64(salt), iv: b64(iv), rounds: ROUNDS, data: b64(data) }) + "\n");
 
-const address = (secret.address || "https://SIDENS-ADRESSE").replace(/\/$/, "");
-writeFileSync("privat/gaestelink.md", `# Link til gæster
+const address = (secret.address || "https://SITE-ADDRESS").replace(/\/$/, "");
+writeFileSync("private/guest-link.md", `# Guest link
 
-Send dette link til gæsterne. Det åbner guiden på deres eget sprog og viser telefonnumrene.
-Læg det ikke ud offentligt.
+Only used when phoneNumbers is true in content/site.js. Otherwise send guests the normal address.
 
-    ${address}/#kode=${secret.code}
+Send this link to guests. It opens the guide in their own language and shows the phone numbers.
+Do not post it publicly.
 
-Gæstekode, hvis de vil skrive den selv: **${secret.code}**
+    ${address}/#code=${secret.code}
+
+Guest code, if they prefer to type it: **${secret.code}**
 `);
-console.log("Låst. Kør nu: node build.mjs");
+console.log("Locked. Now run: node build.mjs");

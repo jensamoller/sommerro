@@ -1,19 +1,19 @@
-// Hver tekst står på dansk (da) og engelsk (en) ved siden af hinanden. Ret begge.
-// **fed**, *kursiv*, [link](https://…) og [internt link](#vand) virker i teksterne.
+// Every text is in Danish (da) and English (en), side by side. Edit both.
+// Texts support **bold**, *italic*, [link](https://…) and [internal link](#water).
 
 export const guide = {
   title: { da: "Guide til huset", en: "Guide to the house" },
   finder: { da: "Hvad leder I efter?", en: "What are you looking for?" }
 };
 
-// Hvert kapitel bliver sin egen side. Each chapter becomes its own page.
+// Each chapter becomes its own page.
 export const chapters = [
   {
     slug: { da: "ankomst-og-afrejse", en: "arrival-and-departure" },
     title: { da: "Ankomst og afrejse", en: "Arrival and departure" },
     topics: [
       {
-        id: "ankomst",
+        id: "arrival",
         title: { da: "Check-in og check-ud", en: "Check-in and check-out" },
         hint: { da: "Ind fra kl. 15, ud inden kl. 12", en: "In from 3 pm, out by 12 noon" },
         blocks: [
@@ -22,13 +22,13 @@ export const chapters = [
             { da: "**Check-ud:** inden kl. 12.00.", en: "**Check-out:** before 12 noon (12:00)." }
           ] },
           { p: {
-            da: "Se også den korte liste over det, I skal huske, [inden I tager hjem](#afrejse).",
-            en: "There is also a short list of things to remember [before you leave](#afrejse)."
+            da: "Se også den korte liste over det, I skal huske, [inden I tager hjem](#departure).",
+            en: "There is also a short list of things to remember [before you leave](#departure)."
           } }
         ]
       },
       {
-        id: "sengetoej",
+        id: "linen",
         title: { da: "Sengetøj og håndklæder", en: "Bed linen and towels" },
         hint: { da: "Til 4 personer", en: "For 4 people" },
         blocks: [
@@ -39,13 +39,13 @@ export const chapters = [
         ]
       },
       {
-        id: "afrejse",
+        id: "departure",
         title: { da: "Inden I tager hjem", en: "Before you leave" },
         hint: { da: "Tre ting at huske", en: "Three things to remember" },
         blocks: [
           { list: [
             { da: "Tjek ud inden kl. 12.00.", en: "Check out before 12 noon." },
-            { da: "Sluk for [vandvarmeren](#vand) på badeværelset.", en: "Turn off the [water heater](#vand) in the bathroom." },
+            { da: "Sluk for [vandvarmeren](#water) på badeværelset.", en: "Turn off the [water heater](#water) in the bathroom." },
             { da: "Log ud af jeres egne konti på [TV’et](#tv).", en: "Log out of your own accounts on [the TV](#tv)." }
           ] }
         ]
@@ -57,12 +57,12 @@ export const chapters = [
     title: { da: "Varme og vand", en: "Heating and water" },
     topics: [
       {
-        id: "varme",
+        id: "heating",
         title: { da: "Varme", en: "Heating" },
         hint: { da: "Varmepumpe og brændeovn", en: "Heat pump and wood stove" },
         blocks: [
           { p: { da: "Der er to varmekilder i huset.", en: "The house has two sources of heat." } },
-          { image: "images/house/stue7.jpg", shape: "low",
+          { image: "images/house/living-room7.jpg", shape: "low",
             alt: { da: "Brændeovnen ved murstensvæggen og varmepumpen på væggen over spisepladsen", en: "The wood stove by the brick wall and the heat pump on the wall above the dining table" },
             caption: { da: "Brændeovnen til venstre og varmepumpen øverst på væggen.", en: "The wood stove on the left and the heat pump high on the wall." } },
           { h: { da: "Varmepumpe", en: "Heat pump" } },
@@ -106,7 +106,7 @@ export const chapters = [
         ]
       },
       {
-        id: "vand",
+        id: "water",
         title: { da: "Vand", en: "Water" },
         hint: { da: "Varmt vand og vandvarmer", en: "Hot water and the water heater" },
         blocks: [
@@ -164,7 +164,7 @@ export const chapters = [
         ]
       },
       {
-        id: "musik",
+        id: "music",
         title: { da: "Musik", en: "Music" },
         hint: { da: "Transportabel Sonos-højttaler", en: "Portable Sonos speaker" },
         blocks: [
@@ -191,7 +191,7 @@ export const chapters = [
     title: { da: "Køkken og affald", en: "Kitchen and waste" },
     topics: [
       {
-        id: "koekken",
+        id: "kitchen",
         title: { da: "Køkken", en: "Kitchen" },
         hint: { da: "Brug det, der er i skabene", en: "Use what is in the cupboards" },
         blocks: [
@@ -199,12 +199,12 @@ export const chapters = [
             { da: "Der er viskestykker og karklude i nederste skuffe i køkkenet.", en: "Tea towels and dishcloths are in the bottom kitchen drawer." },
             { da: "Brug gerne alt det, der er i skabene i køkkenet.", en: "Feel free to use everything in the kitchen cupboards." }
           ] },
-          { image: "images/house/koekken2.jpg", shape: "wide",
+          { image: "images/house/kitchen2.jpg", shape: "wide",
             alt: { da: "Køkkenbordet med kaffemaskine, komfur og ovn", en: "The kitchen counter with a coffee machine, hob and oven" } }
         ]
       },
       {
-        id: "affald",
+        id: "waste",
         title: { da: "Affaldssortering", en: "Waste sorting" },
         hint: { da: "Fire slags containere", en: "Four kinds of bins" },
         blocks: [
@@ -227,7 +227,7 @@ export const chapters = [
     title: { da: "Spil og have", en: "Games and garden" },
     topics: [
       {
-        id: "spil",
+        id: "games",
         title: { da: "Spil", en: "Games" },
         hint: { da: "Brætspil, kort og badminton", en: "Board games, cards and badminton" },
         blocks: [
@@ -240,12 +240,12 @@ export const chapters = [
         ]
       },
       {
-        id: "have",
+        id: "garden",
         title: { da: "Haven", en: "Garden" },
         hint: { da: "Trampolin og fodboldmål", en: "Trampoline and football goal" },
         blocks: [
           { p: { da: "I haven er der trampolin, fodboldmål og plads til badminton.", en: "The garden has a trampoline, a football goal and room for badminton." } },
-          { image: "images/house/have3.jpg", shape: "wide",
+          { image: "images/house/garden3.jpg", shape: "wide",
             alt: { da: "Fodboldmålet på plænen", en: "The football goal on the lawn" } }
         ]
       }

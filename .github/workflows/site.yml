@@ -1,5 +1,5 @@
-# Bygger siden og lægger den online, hver gang main ændrer sig
-name: Byg og udgiv siden
+# Builds and publishes the site on every push to main
+name: Build and deploy
 on:
   push:
     branches: [main]

@@ -1,25 +1,25 @@
-// Fælles indstillinger og tekster / shared settings and texts
+// Shared settings and texts
 export const site = {
   name: "SommerRo",
 
-  // Nyt sprog: tilføj det her, og skriv fx  de: "…"  ved teksterne.
+  // New language: add it here, then add e.g.  de: "…"  to the texts.
   languages: [
     { code: "da", name: "Dansk" },
     { code: "en", name: "English" }
   ],
 
-  // Sidens adresse, når den er online, fx "https://sommerro.dk"
+  // Public address of the site, e.g. "https://sommerro.dk"
   address: "https://jensamoller.github.io/sommerro",
 
-  // false: Google viser ikke siden. true: Google må vise forsiden, huset og området.
-  // Guiden og kontaktsiden er altid skjult for Google.
+  // false: hidden from search engines. true: home, house and area may be indexed.
+  // The guide and contact pages are always hidden.
   searchable: false,
 
-  // false: gæster skriver til jer på Airbnb. true: kontaktsiden viser også telefonnumre, låst med gæstekoden.
+  // false: guests message us on Airbnb. true: the contact page also shows phone numbers, locked with the guest code.
   phoneNumbers: false
 };
 
-// Siderne i menuen. guest: true betyder, at siden er til gæster og holdes ude af Google.
+// Pages in the menu. guest: true means the page is for guests and kept out of search engines.
 export const pages = [
   { key: "home", slug: { da: "", en: "" }, title: { da: "Forside", en: "Home" } },
   { key: "house", slug: { da: "huset", en: "the-house" }, title: { da: "Huset", en: "The house" }, menu: true },

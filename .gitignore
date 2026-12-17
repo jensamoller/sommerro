@@ -1,8 +1,8 @@
-# Må aldrig på GitHub
-privat/
+# Never commit these
+private/
 content/contact-locked.json
 
-# Kun på egen computer
+# Local only
 originals/
 site/
 preview/

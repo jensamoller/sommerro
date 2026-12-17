@@ -6,7 +6,7 @@
   function kept(name) { try { return localStorage.getItem("sommerro-" + name) || ""; } catch (e) { return ""; } }
 
   /* Guest link: remember the code on this device and take it out of the address bar */
-  var memory = "", fromLink = /^#(?:kode|code)=(.+)/.exec(location.hash);
+  var memory = "", fromLink = /^#code=(.+)/.exec(location.hash);
   if (fromLink) {
     keep("code", memory = decodeURIComponent(fromLink[1]));
     history.replaceState(null, "", location.pathname + location.search);
