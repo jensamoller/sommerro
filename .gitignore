@@ -1,0 +1,11 @@
+# Må aldrig på GitHub
+privat/
+content/contact-locked.json
+
+# Kun på egen computer
+originals/
+site/
+preview/
+*.zip
+.claude/
+.DS_Store
